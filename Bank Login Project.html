@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#login-container, #dashboard-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 400px;
+}
+
+#dashboard-container {
+    max-width: 600px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+}
+
+input, button {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+button {
+    background-color: #004a99;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #003366;
+}
+
+.account-summary, .transaction-area {
+    margin-top: 1.5rem;
+}
+
+#message-area {
+    color: green;
+    margin-top: 1rem;
+}
+</style>
+    <div id="login-container">
+        <h1>Simple Bank Login</h1>
+        <form id="login-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <div id="dashboard-container" style="display: none;">
+        <header>
+            <h1>Welcome, <span id="user-name"></span></h1>
+            <button id="logout-btn">Logout</button>
+        </header>
+        <section class="account-summary">
+            <h2>Account Balance: $<span id="account-balance">0.00</span></h2>
+        </section>
+        <section class="transaction-area">
+            <h2>Transfer Money</h2>
+            <input type="number" id="transfer-amount" placeholder="Amount" min="0" step="0.01">
+            <button id="transfer-btn">Transfer</button>
+        </section>
+        <p id="message-area"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mock user data (in-memory)
+    const userData = {
+        username: 'user@example.com',
+        password: 'password123',
+        balance: 1500.75,
+        name: 'Jane Doe'
+    };
+
+    const loginContainer = document.getElementById('login-container');
+    const dashboardContainer = document.getElementById('dashboard-container');
+    const loginForm = document.getElementById('login-form');
+    const logoutBtn = document.getElementById('logout-btn');
+    const userNameSpan = document.getElementById('user-name');
+    const accountBalanceSpan = document.getElementById('account-balance');
+    const transferAmountInput = document.getElementById('transfer-amount');
+    const transferBtn = document.getElementById('transfer-btn');
+    const messageArea = document.getElementById('message-area');
+
+    function showMessage(message, isError = false) {
+        messageArea.textContent = message;
+        messageArea.style.color = isError ? 'red' : 'green';
+        setTimeout(() => {
+            messageArea.textContent = '';
+        }, 3000);
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if (username === userData.username && password === userData.password) {
+            loginContainer.style.display = 'none';
+            dashboardContainer.style.display = 'block';
+            userNameSpan.textContent = userData.name;
+            accountBalanceSpan.textContent = userData.balance.toFixed(2);
+        } else {
+            showMessage('Invalid username or password', true);
+        }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+        loginContainer.style.display = 'block';
+        dashboardContainer.style.display = 'none';
+        loginForm.reset();
+    });
+
+    transferBtn.addEventListener('click', () => {
+        const amount = parseFloat(transferAmountInput.value);
+
+        if (isNaN(amount) || amount <= 0) {
+            showMessage('Please enter a valid amount', true);
+            return;
+        }
+
+        if (amount > userData.balance) {
+            showMessage('Insufficient funds', true);
+            return;
+        }
+        
+        // Simulate successful transfer
+        userData.balance -= amount;
+        accountBalanceSpan.textContent = userData.balance.toFixed(2);
+        showMessage(`Successfully transferred $${amount.toFixed(2)}`);
+        transferAmountInput.value = '';
+    });
+});
+</script>
+</html>

@@ -1,0 +1,38 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+	<style>
+	    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    h1 {
+        color: blue;
+    }
+
+    #message {
+        color: red;
+        font-size: 1.2em;
+    }
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My New Project</title>
+        <!-- Link to CSS file -->
+        <link rel="stylesheet" href="style.css">
+		</style>
+    </head>
+    <body>
+        <h1>Hello, World!</h1>
+        <p id="message">This is a new project.</p>
+        <!-- Link to JavaScript file -->
+        <script src="script.js">
+		    document.addEventListener('DOMContentLoaded', () => {
+        const messageElement = document.getElementById('message');
+        messageElement.textContent = 'Welcome to my dynamic project!';
+    });
+	</script>
+    </body>
+    </html>

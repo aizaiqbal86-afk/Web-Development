@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Buttons</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+/* Basic Reset and Styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f4f8;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.button-container {
+    display: flex;
+    gap: 20px; /* Space between buttons */
+}
+
+.modern-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+/* Primary Button Styles */
+.primary {
+    background-color: #007bff; /* Blue background */
+    color: white; /* White text */
+}
+
+.primary:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.primary:active {
+    transform: translateY(0); /* Press effect */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Secondary Button Styles */
+.secondary {
+    background-color: #e7e7e7; /* Light gray background */
+    color: black; /* Black text */
+    border: 1px solid #ccc;
+}
+
+.secondary:hover {
+    background-color: #d4d4d4; /* Darker gray on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.secondary:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+</style>
+<body>
+    <div class="button-container">
+        <button class="modern-button primary" id="btnPrimary">Primary Button</button>
+        <button class="modern-button secondary" id="btnSecondary">Secondary Button</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+// Function to handle button clicks
+function handleClick(event) {
+    const buttonId = event.target.id;
+    alert(`The ${buttonId} was clicked!`);
+}
+
+// Add event listeners to the buttons
+document.getElementById('btnPrimary').addEventListener('click', handleClick);
+document.getElementById('btnSecondary').addEventListener('click', handleClick);
+</script>
+</html>
